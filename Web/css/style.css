@@ -1880,9 +1880,22 @@ body.hud-minimized .hud-top-left:has(#hud-tour-line:not([hidden])) > :not(#hud-t
 }
 .tour-card h2 { margin: 6px 0 10px; font-size: 22px; font-weight: 700; line-height: 1.2; }
 .tour-card-text { margin: 0 0 16px; font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.9); }
+/* (the popup as the game opens has a second, quieter button: Not now) */
+.tour-card-buttons { display: flex; justify-content: flex-end; gap: 10px; }
+#tour-card-skip {
+  padding: 9px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+}
+#tour-card-skip:hover { background: var(--hover); }
+#tour-card-skip[hidden] { display: none; }
 #tour-card-continue {
-  display: block;
-  margin-left: auto;
   padding: 9px 18px;
   border: 0;
   border-radius: 10px;

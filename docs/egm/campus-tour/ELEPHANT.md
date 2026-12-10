@@ -41,6 +41,7 @@ next_step: /goldfish docs/designs/campus-tour.md
 - 2026-12-10: Finding from the code: city-map.js already has `waypoint` and draws a maize GPS route to it on the minimap. The tour can set it to the next stop instead of drawing a new marker. teleportTo() keeps the active mode and clears the waypoint.
 - 2026-12-10: Technical proposal accepted. The three open points are out of scope for design and go with the defaults: the card reads the gamepad's A button however the code allows, the existing mode switch puts the player on foot, and every stop uses one 12 m arrival radius from a hand-picked front-walk point.
 - 2026-12-10: Scope narrowed by the user during Goldfish round 2: the design covers the checkpoint tour only. Character movement and input-device edge cases are explicitly out of scope.
+- 2026-12-10 (after implementation): the user couldn't find the Tour button and asked for the tour to start from a popup. Added: a popup as the game opens (Start tour / Resume tour / Not now), not shown once the tour is finished. The toolbar button stays.
 
 ## Section status
 

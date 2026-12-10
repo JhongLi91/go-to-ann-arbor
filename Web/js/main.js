@@ -2963,6 +2963,7 @@ async function initApp() {
     const cardTitle = document.getElementById('tour-card-title');
     const cardText = backdrop.querySelector('.tour-card-text');
     const cardButton = document.getElementById('tour-card-continue');
+    const skipButton = document.getElementById('tour-card-skip');
     const tourLine = document.getElementById('hud-tour-line');
     const tourButton = document.getElementById('btn-tour');
     let lineShown = null;
@@ -2987,11 +2988,13 @@ async function initApp() {
         gamepadControls.setEnabled(!on);
       },
       ui: {
-        showCard: (step, title, text, buttonText) => {
+        showCard: (step, title, text, buttonText, secondText) => {
           cardStep.textContent = step;
           cardTitle.textContent = title;
           cardText.textContent = text;
           cardButton.textContent = buttonText;
+          skipButton.textContent = secondText || '';
+          skipButton.hidden = !secondText;
           backdrop.hidden = false;
           cardButton.focus({ preventScroll: true });
         },
@@ -3016,6 +3019,7 @@ async function initApp() {
     tour.restore();
     tourButton.addEventListener('click', () => tour.toggle());
     cardButton.addEventListener('click', () => tour.continue());
+    skipButton.addEventListener('click', () => tour.dismiss());
   }
 
   teleportButtons.forEach((btn) => {
@@ -3584,6 +3588,7 @@ async function initApp() {
     fishing.update(dt);
     // the campus tour: the pad's A presses a stop card's button, and the walk's checked (the first player's alone)
     if (tour.cardOpen && f.pads[0] && (f.pads[0].pressed & BUTTON.A)) tour.continue();
+    else if (tour.cardOpen && f.pads[0] && (f.pads[0].pressed & BUTTON.B)) tour.dismiss();
     if (!split.drawn) tour.tick();
     // the playground swings: those ridden or still swinging, and the empty ones near a player swaying in the wind
     if (controllerManager.swings) {
@@ -3933,6 +3938,8 @@ async function initApp() {
         // Lamp's preview draws no frames on a screen, so a fade would never finish there: it goes at once.
         if (loadingOverlay && window.lampPreview) loadingOverlay.style.transition = 'none';
         if (loadingOverlay) loadingOverlay.classList.add('hidden');
+        // the campus tour's popup, once the city's on screen (not after a change of code, nor in split screen)
+        if (!split.drawn) tour?.offer();
         warm.compiled = true;
         // every kind of car ready to get into, compiled a few seconds into play (compileLater)
         compileLater([controllerManager.carsToPrepare()], { detached: true, what: 'cars to get into' });

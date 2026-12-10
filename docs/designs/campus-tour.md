@@ -16,6 +16,8 @@ The tour is a small game mode that runs alongside free play, built the way golf 
 
 Every point lies outside every building footprint (the landmarks in `GEO.landmarks` that have a height). The Diag M and Burton points sit inside the open plazas "The Diag" and "Ingalls Mall" (landmarks with `h: null`), which is intended. The card text is written for UM students: traditions and lore first, history second, 3 to 4 sentences. Later cards may refer to earlier ones, which is why the order is fixed. The text is in Section 4 and must be fact-checked by a person before shipping.
 
+**The start popup.** Players couldn't find the toolbar button. So when the game finishes loading (not after a live code reload, and not in split screen), the tour offers itself in the same card. "Take the campus tour?" has the buttons **Start tour** and **Not now**. With progress saved, it reads "Pick up the campus tour?", names the next stop, and offers **Resume tour**. It isn't shown once the tour has been finished. Enter, Space and the pad's A press the main button; Escape and the pad's B mean Not now. The popup is mode `offer`, and the card's freeze applies while it's open. The toolbar button still starts and stops the tour at any time.
+
 **How a tour runs.** The tour's `mode` is always one of five values:
 
 ```
@@ -204,6 +206,8 @@ If one of these shows up as a real problem in play, it becomes its own change.
   - **Methods:**
     - `get running()`: whether `mode` is not `'idle'`.
     - `get cardOpen()`: whether `mode` is `'card'` or `'doneCard'`.
+    - `offer()`: unless running or `done`, sets `mode = 'offer'` and opens the card with step "Campus tour", the start or resume title and text, the main button "Start tour" or "Resume tour", and the second button "Not now".
+    - `dismiss()`: in `offer` mode, closes the card and goes idle.
     - `toggle()`: does nothing while a card is open; when running, calls `stop()`; otherwise calls `start()`.
     - `start()`:
       1. Return if `toFoot()` returns false.
